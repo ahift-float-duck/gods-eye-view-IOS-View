@@ -7,6 +7,12 @@ of current runtime behavior, see [`docs/CURRENT-STATE.md`](docs/CURRENT-STATE.md
 
 ### Added
 
+- Added installable-PWA support for iOS/mobile: a web app manifest, generated
+  app icons (including an iOS `apple-touch-icon` and a maskable icon), an
+  app-shell-only service worker (same-origin static assets only — live data
+  and third-party requests are never intercepted), and safe-area-aware
+  positioning for the fixed title bar, style indicator, and top action rail
+  so they clear the iPhone notch/Dynamic Island in standalone mode.
 - Added honest aircraft identity narration: callsign, operator, registration,
   type, and route come only from selected-contact context, and missing operator,
   route, or type enrichment is named explicitly.

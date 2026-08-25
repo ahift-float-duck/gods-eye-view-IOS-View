@@ -425,8 +425,8 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 /* ── Title Bar ────────────────────────────────── */
 #title-bar {
   position: fixed;
-  top: 32px;
-  left: 36px;
+  top: max(32px, calc(env(safe-area-inset-top) + 12px));
+  left: max(36px, calc(env(safe-area-inset-left) + 12px));
   z-index: 100;
   pointer-events: none;
   user-select: none;
@@ -547,8 +547,8 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 /* ── Style Indicator ──────────────────────────── */
 #style-indicator {
   position: fixed;
-  top: 32px;
-  right: 36px;
+  top: max(32px, calc(env(safe-area-inset-top) + 12px));
+  right: max(36px, calc(env(safe-area-inset-right) + 12px));
   z-index: 100;
   pointer-events: none;
   user-select: none;
@@ -1873,7 +1873,7 @@ body.ui-clean-view #scene-runtime.active {
 /* ── Top-center Globe Actions ────────────────── */
 #top-center-actions {
   position: fixed;
-  top: 32px;
+  top: max(32px, calc(env(safe-area-inset-top) + 12px));
   left: 50%;
   z-index: 100;
   display: flex;
@@ -6783,8 +6783,8 @@ body.scene-playback-mode :is(#clear-selected-layers, #reset-globe-view) {
   }
 
   #title-bar {
-    top: 20px;
-    left: 20px;
+    top: max(20px, calc(env(safe-area-inset-top) + 10px));
+    left: max(20px, calc(env(safe-area-inset-left) + 10px));
   }
 
   #title-bar h1 {

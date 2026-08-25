@@ -77,6 +77,8 @@ The dev server binds to **localhost** — your keys stay on your machine. Sharin
 
 **macOS shortcut:** `./scripts/dev-fresh.sh` clears the Vite cache and pulls your keys straight from the Keychain.
 
+**📱 On iPhone/iPad:** open a `npm run build && npm run preview`-served (or otherwise HTTPS-hosted) URL in Safari, tap **Share → Add to Home Screen**. It installs as a standalone app — no browser chrome, a dark status bar, and a proper app icon — and works offline for the shell once you've opened it at least once. Live data (flights, ships, cameras, etc.) still needs a network connection.
+
 ---
 
 ## 🕐 The First Five Minutes
