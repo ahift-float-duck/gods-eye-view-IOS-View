@@ -7,6 +7,15 @@ of current runtime behavior, see [`docs/CURRENT-STATE.md`](docs/CURRENT-STATE.md
 
 ### Added
 
+- Added a fully free, zero-key run path: `GOOGLE_MAPS_API_KEY` is now optional
+  everywhere it's read (client boot, geocoding). Without it the app boots
+  straight onto the free OSM globe instead of throwing at startup; every
+  other 🟢 live layer (flights, ships, satellites, earthquakes, CCTV, radio,
+  bikeshare, space missions, etc.) is unaffected. Only place-name search and
+  the photorealistic 3D tiles still need the key. Added a `start` script
+  (`vite preview --host 0.0.0.0 --port $PORT`) and a `render.yaml` blueprint
+  so the app can be deployed to Render's free tier with no local machine and
+  no required environment variables.
 - Added installable-PWA support for iOS/mobile: a web app manifest, generated
   app icons (including an iOS `apple-touch-icon` and a maskable icon), an
   app-shell-only service worker (same-origin static assets only — live data

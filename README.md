@@ -61,23 +61,36 @@ The live layers are grounded in public feeds: the airliner crossing your screen 
 
 Requires Node.js 24.14.x or 26.x (enforced by `package.json`).
 
-1. Copy `.env.example` → `.env` and set `GOOGLE_MAPS_API_KEY`.
-2. Install and run:
+1. Install and run:
 
 ```bash
 npm install
 npm run dev -- --host localhost --port 4173
 ```
 
-3. Open **`http://localhost:4173`**. Cold start settles in under two seconds on a recent laptop (median 1.86 s in a point-in-time M5/Chrome capture — [docs/PERFORMANCE.md](docs/PERFORMANCE.md); a comparison baseline, not a hardware requirement). A first-run card offers to stage a mission for you — **Live Contacts**, **Space Missions**, **Environmental** — or leaves you to explore manually.
+2. Open **`http://localhost:4173`**. Cold start settles in under two seconds on a recent laptop (median 1.86 s in a point-in-time M5/Chrome capture — [docs/PERFORMANCE.md](docs/PERFORMANCE.md); a comparison baseline, not a hardware requirement). A first-run card offers to stage a mission for you — **Live Contacts**, **Space Missions**, **Environmental** — or leaves you to explore manually.
 
-**That one key is the whole entry fee.** Everything in this README is color-coded — 🟢 needs nothing · 🟡 free key · 🔴 metered — and Google Maps is the only 🔴 you need: it buys the photorealistic planet, and most of the globe lights up 🟢 from there. Full map in [Keys & Costs](#-api-keys).
+**No key required to start.** Every 🟢 layer in this README (flights, ships, satellites, earthquakes, CCTV, radio, bikeshare, space missions, and more) runs with **zero signup**. Skip `.env` entirely and the globe itself falls back to free OSM imagery instead of the photorealistic one. Add `GOOGLE_MAPS_API_KEY` to `.env` (copied from `.env.example`) only when you want the photorealistic 3D planet — that's the one 🔴 metered key in the whole app. Full map in [Keys & Costs](#-api-keys).
 
 The dev server binds to **localhost** — your keys stay on your machine. Sharing on a LAN and the cost rails live in [Keys & Costs](#-api-keys) and [SECURITY.md](SECURITY.md).
 
 **macOS shortcut:** `./scripts/dev-fresh.sh` clears the Vite cache and pulls your keys straight from the Keychain.
 
-**📱 On iPhone/iPad:** open a `npm run build && npm run preview`-served (or otherwise HTTPS-hosted) URL in Safari, tap **Share → Add to Home Screen**. It installs as a standalone app — no browser chrome, a dark status bar, and a proper app icon — and works offline for the shell once you've opened it at least once. Live data (flights, ships, cameras, etc.) still needs a network connection.
+**No computer, just a phone?** Keep reading — the next section is exactly that.
+
+---
+
+## 📱 Run It Free From Your Phone
+
+No Mac, no `npm`, no API key, $0. This repo ships a [Render](https://render.com) blueprint (`render.yaml`) that reads its build/start commands automatically, so deploying is close to one tap:
+
+1. From Safari (or any browser), sign up at [render.com](https://dashboard.render.com/register) with your GitHub account — free, no card required for the free plan.
+2. **New → Blueprint**, pick this repository, and Render reads `render.yaml` and fills in everything: Node runtime, build command, start command, free plan.
+3. When it asks for `GOOGLE_MAPS_API_KEY`, **leave it blank** — the app now boots straight onto the free OSM globe with zero keys ([see below](#-api-keys) if you want the photorealistic planet later; that's the one metered key in the whole app).
+4. Deploy. You'll get a URL like `https://gods-eye-view.onrender.com`.
+5. Open that URL in **Safari** on your iPhone/iPad, tap **Share → Add to Home Screen**. It installs as a standalone app — full-screen, no browser chrome, a proper app icon — and the app shell keeps working even on a flaky connection once you've opened it once. Live data (flights, ships, cameras, etc.) still needs a network connection.
+
+**The honest tradeoffs of the free path:** the globe renders as OSM imagery instead of the photorealistic Google 3D tiles, place-name search is unavailable (it needs a Google key), and Render's free tier spins the server down after 15 minutes idle — the next open takes ~30–60s to wake back up. Everything else — live flights, ships, satellites, earthquakes, CCTV, radio, bikeshare, space missions, and the rest of the 🟢 layers — runs exactly the same as the paid path, at $0, forever.
 
 ---
 
@@ -174,7 +187,7 @@ Thirteen live layers. **Ten of them need nothing at all** — no key, no account
 
 | Layer | What you get | Source | Auth |
 |-------|--------------|--------|------|
-| 🗺️ **Map Stack** | Google Photorealistic 3D, Bing aerial, OSM | Google / Ion / OSM | 🔴 Google (required) · 🟡 ion for Bing · 🟢 OSM |
+| 🗺️ **Map Stack** | Google Photorealistic 3D, Bing aerial, OSM | Google / Ion / OSM | 🔴 Google for photoreal (optional — defaults to 🟢 OSM) · 🟡 ion for Bing |
 | ✈️ **Live Flights** | Thousands of live aircraft + route history | OpenSky + adsb.lol | 🟢 (🟡 optional for more polling credits) |
 | 🎖️ **Military Flights** | ADS-B military traffic in amber | adsb.lol | 🟢 |
 | 🚢 **Live Vessels** | Thousands of ships worldwide | AISStream | 🟡 |
@@ -271,11 +284,11 @@ Most of the globe is 🟢: flights (anonymous), military traffic, satellites, ea
 
 ### What you need for the good experience
 
-Five keys cover the fully keyed experience. Three currently offer no-cost developer access; Google Maps and OpenAI are usage-metered. Provider prices and allowances change, so use the linked pricing pages before relying on a budget estimate:
+Five keys cover the fully keyed experience, and none of them are required to start — skip `.env` entirely and the app runs free with the OSM globe. Three currently offer no-cost developer access; Google Maps and OpenAI are usage-metered. Provider prices and allowances change, so use the linked pricing pages before relying on a budget estimate:
 
 | | Key | Why | Get it |
 |---|-----|-----|--------|
-| 🔴 | **Google Maps** *(required)* | The photorealistic 3D planet ([Map Tiles API](https://developers.google.com/maps/documentation/tile)) | [Google Cloud Console](https://console.cloud.google.com/) — metered; [check current pricing](https://developers.google.com/maps/billing-and-pricing/pricing) and URL-restrict it |
+| 🔴 | **Google Maps** *(optional)* | The photorealistic 3D planet ([Map Tiles API](https://developers.google.com/maps/documentation/tile)) — without it the globe falls back to free OSM imagery and place-name search is unavailable | [Google Cloud Console](https://console.cloud.google.com/) — metered; [check current pricing](https://developers.google.com/maps/billing-and-pricing/pricing) and URL-restrict it |
 | 🔴 | **OpenAI** | 🎙️ The voice experience + AI HUD summary. Want another provider behind the mic? PRs welcome | [platform.openai.com](https://platform.openai.com) — metered; [check current API pricing](https://openai.com/api/pricing/) |
 | 🟡 | **AISStream** | 🚢 Live global ships | [aisstream.io](https://aisstream.io) — free, seriously, it's a two-minute signup |
 | 🟡 | **NASA FIRMS** | 🔥 Live active fires | [firms.modaps.eosdis.nasa.gov](https://firms.modaps.eosdis.nasa.gov/api/map_key/) — free |

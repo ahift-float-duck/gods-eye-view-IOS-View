@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: gods-eye-view
+    runtime: node
+    plan: free
+    branch: claude/ios-mobile-support-68am1k
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      # Optional. Leave blank for the free OSM globe with zero signup, or
+      # paste a Google Maps (Map Tiles API) key for the photorealistic 3D
+      # globe — that one key is billing-enabled/metered on Google's side.
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
