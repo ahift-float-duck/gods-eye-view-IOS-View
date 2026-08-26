@@ -82,15 +82,15 @@ The dev server binds to **localhost** — your keys stay on your machine. Sharin
 
 ## 📱 Run It Free From Your Phone
 
-No Mac, no `npm`, no API key, $0. This repo ships a [Render](https://render.com) blueprint (`render.yaml`) that reads its build/start commands automatically, so deploying is close to one tap:
+No Mac, no `npm`, no API key, no card, $0. This repo ships a `/functions` directory — [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) ports of the backend proxies — so the whole thing deploys as a Cloudflare Pages site with **zero required environment variables and no billing account of any kind**, unlike most hosts that gate free web services behind card verification:
 
-1. From Safari (or any browser), sign up at [render.com](https://dashboard.render.com/register) with your GitHub account — free, no card required for the free plan.
-2. **New → Blueprint**, pick this repository, and Render reads `render.yaml` and fills in everything: Node runtime, build command, start command, free plan.
-3. When it asks for `GOOGLE_MAPS_API_KEY`, **leave it blank** — the app now boots straight onto the free OSM globe with zero keys ([see below](#-api-keys) if you want the photorealistic planet later; that's the one metered key in the whole app).
-4. Deploy. You'll get a URL like `https://gods-eye-view.onrender.com`.
-5. Open that URL in **Safari** on your iPhone/iPad, tap **Share → Add to Home Screen**. It installs as a standalone app — full-screen, no browser chrome, a proper app icon — and the app shell keeps working even on a flaky connection once you've opened it once. Live data (flights, ships, cameras, etc.) still needs a network connection.
+1. From Safari (or any browser), sign up at [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up) — email + password, no card.
+2. **Workers & Pages → Create → Pages → Connect to Git**, pick this repository and branch `claude/ios-mobile-support-68am1k`.
+3. Build settings: **Build command** `npm run build`, **Build output directory** `dist`. Leave **Root directory** as `/` — Cloudflare auto-detects the `/functions` folder and deploys it alongside the static site.
+4. Leave environment variables empty and deploy — the app boots straight onto the free OSM globe with zero keys ([see below](#-api-keys) if you want to add `GOOGLE_MAPS_API_KEY` later for the photorealistic planet; that's the one metered key in the whole app).
+5. You'll get a URL like `https://gods-eye-view-ios-view.pages.dev`. Open it in **Safari** on your iPhone/iPad, tap **Share → Add to Home Screen**. It installs as a standalone app — full-screen, no browser chrome, a proper app icon — and the app shell keeps working even on a flaky connection once you've opened it once. Live data still needs a network connection.
 
-**The honest tradeoffs of the free path:** the globe renders as OSM imagery instead of the photorealistic Google 3D tiles, place-name search is unavailable (it needs a Google key), and Render's free tier spins the server down after 15 minutes idle — the next open takes ~30–60s to wake back up. Everything else — live flights, ships, satellites, earthquakes, CCTV, radio, bikeshare, space missions, and the rest of the 🟢 layers — runs exactly the same as the paid path, at $0, forever.
+**The honest tradeoffs of the free path:** the globe renders as OSM imagery instead of the photorealistic Google 3D tiles, and place-name search is unavailable (both need a Google key). Live flights, ships (military ADS-B), satellites, earthquakes, rocket launches, bike-share, mapped military installations, terrain-following, driving/walking routes, and the regional weather/news brief all run exactly as the paid path, at $0, forever, with no server ever sleeping. Three feature areas aren't ported to this free backend yet and fall back to their "layer unavailable" state, the same UI treatment a missing key already gets: **public CCTV cameras**, **live radio playback**, and **AI voice control**. Live AIS ship tracking also isn't ported (it needs a persistent connection Cloudflare's free tier can't hold) — plain ADS-B military/civil air traffic is unaffected. If you want all of those, the Node-server path (`npm run dev`, or any host that runs `npm start`) still has every feature; it's just no longer the zero-card option.
 
 ---
 

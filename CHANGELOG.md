@@ -7,6 +7,18 @@ of current runtime behavior, see [`docs/CURRENT-STATE.md`](docs/CURRENT-STATE.md
 
 ### Added
 
+- Added a `/functions` directory porting the core backend proxies (flights,
+  military ADS-B, satellites, rocket launches, bike-share, OSM roads/terrain/
+  military installations, regional weather/news, and the optional-key
+  TomTom/FIRMS/Google Places routes) to Cloudflare Pages Functions, so the
+  app can be deployed on Cloudflare Pages' free tier with zero required
+  environment variables and no card-verification gate of any kind — the
+  card-free counterpart to the Render path below. Disk/in-memory caches from
+  the Node proxies are replaced by the platform Cache API or per-isolate
+  memory (documented in `functions/_lib/cache.js`); the CCTV camera layer,
+  live radio playback, live AIS ship-tracking relay, and AI voice control
+  are not yet ported and fall back to their existing "layer unavailable"
+  treatment — the Node-server path keeps every feature.
 - Added a fully free, zero-key run path: `GOOGLE_MAPS_API_KEY` is now optional
   everywhere it's read (client boot, geocoding). Without it the app boots
   straight onto the free OSM globe instead of throwing at startup; every
